@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Froqpoles - Premium custom mascot costumes and character design for businesses, events, and entertainment">
+  <meta name="keywords" content="mascot costumes, character design, custom costumes, promotional characters, costume rental">
+  <meta name="author" content="Froqpoles">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Froqpoles - Custom Mascot Costumes & Character Design">
+  <meta property="og:description" content="Bringing characters to life with high-quality custom mascot costumes for businesses and events">
+  <meta property="og:type" content="website">
+  <title>Froqpoles | Custom Mascot Costumes & Character Design</title>
+  <link rel="canonical" href="https://www.froqpoles.com">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #4CAF50;
+      --primary-dark: #2E7D32;
+      --primary-light: #8BC34A;
+      --accent: #FF9800;
+      --gray-50: #fafafa;
+      --gray-100: #f5f5f5;
+      --gray-800: #1f2937;
+    }
+    
+    body { 
+      font-family: 'Inter', sans-serif;
+      background-color: var(--gray-50);
+      scroll-behavior: smooth;
+      color: var(--gray-800);
+    }
+    
+    .text-frog-green { color: var(--primary); }
+    .border-frog-green { border-color: var(--primary); }
+    .bg-frog-green { background-color: var(--primary); }
+    .bg-frog-gradient { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+    
+    .sticky-header.scrolled { 
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+    }
+    
+    .scroll-top { 
+      position: fixed; 
+      bottom: 80px; 
+      right: 20px; 
+      display: none; 
+      z-index: 50; 
+    }
+    
+    .scroll-top.visible { display: block; }
+    
+    .service-card { 
+      transition: all 0.3s ease;
+      border: 1px solid rgba(76, 175, 80, 0.1);
+      overflow: hidden;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(76, 175, 80, 0.15);
+    }
+    
+    .testimonial-card {
+      background: linear-gradient(145deg, #ffffff, #f5f5f5);
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+    }
+    
+    .star-rating {
+      color: #ffc107;
+    }
+    
+    .form-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+    
+    .stat-card {
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: scale(1.05);
+    }
+    
+    .animate-pulse-slow {
+      animation: pulse 3s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.9; }
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 53%, 80%, 100% {
+        transform: translate3d(0,0,0);
+      }
+      40%, 43% {
+        transform: translate3d(0, -8px, 0);
+      }
+      70% {
+        transform: translate3d(0, -4px, 0);
+      }
+      90% {
+        transform: translate3d(0, -2px, 0);
+      }
+    }
+    
+    .animate-bounce-contact {
+      animation: bounce 2s infinite;
+      animation-delay: 5s;
+    }
+    
+    .hamburger-line {
+      display: block;
+      height: 2px;
+      width: 24px;
+      background-color: var(--primary);
+      transition: all 0.3s ease;
+    }
+    
+    .hamburger-active .hamburger-line:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .hamburger-active .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger-active .hamburger-line:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+    
+    .mobile-nav {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+    
+    .mobile-nav.active {
+      max-height: 500px;
+    }
+    
+    /* Enhanced header logo */
+    .header-logo {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    
+    .header-logo-main {
+      font-weight: 800;
+      font-size: 1.875rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+    }
+    
+    .header-logo-main::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      border-radius: 2px;
+    }
+    
+    .header-logo-sub {
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-left: 0.75rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid #e5e7eb;
+      color: var(--gray-800);
+    }
+    
+    /* Enhanced hero section */
+    .hero-pattern {
+      background-image: radial-gradient(var(--primary)33 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    
+    /* FAQ Accordion Styles */
+    .faq-item {
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .faq-question {
+      cursor: pointer;
+      padding: 1.5rem 0;
+      position: relative;
+    }
+    
+    .faq-question::after {
+      content: '+';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5rem;
+      color: var(--primary);
+      transition: all 0.3s ease;
+    }
+    
+    .faq-question.active::after {
+      content: '-';
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    
+    .faq-answer.open {
+      max-height: 300px;
+    }
+    
+    /* Enhanced pattern elements */
+    .frog-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234CAF50' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    /* Subtle animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    /* Enhanced button styles */
+    .btn-glow {
+      box-shadow: 0 4px 14px 0 rgba(76, 175, 80, 0.4);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-glow:hover {
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+      transform: translateY(-2px);
+    }
+    
+    /* New styles for images */
+    .hero-image {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .about-image {
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .service-image {
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+    }
+    
+    /* Character showcase */
+    .character-showcase {
+      transition: all 0.3s ease;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    
+    .character-showcase:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* NEW STYLES FOR INTERACTIVE ELEMENTS */
+    
+    /* Animated mascot elements */
+    .mascot-element {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate-float {
+      animation: float 5s ease-in-out infinite;
+    }
+    
+    /* Bounce animation */
+    @keyframes bounce-slow {
+      0%, 20%, 53%, 80%, 100% {
+        transform: translate3d(0,0,0);
+      }
+      40%, 43% {
+        transform: translate3d(0, -15px, 0);
+      }
+      70% {
+        transform: translate3d(0, -7px, 0);
+      }
+      90% {
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+    
+    .animate-bounce-slow {
+      animation: bounce-slow 4s infinite;
+    }
+    
+    /* Interactive service cards */
+    .interactive-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    
+    .interactive-card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+    
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+    
+    /* Form enhancements */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+    
+    /* Section spacing */
+    .section-padding {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Stats section */
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Testimonial section */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    /* Process steps */
+    .process-step {
+      position: relative;
+      padding-left: 4rem;
+    }
+    
+    .process-step-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    
+    /* Fun hover effects */
+    .fun-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .fun-hover:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+    
+    /* Confetti effect */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      z-index: 10;
+    }
+    
+    /* Interactive character selector */
+    .character-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    
+    .character-option {
+      cursor: pointer;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .character-option:hover {
+      transform: translateY(-5px);
+    }
+    
+    .character-option::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(76, 175, 80, 0.1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .character-option:hover::after {
+      opacity: 1;
+    }
+    
+    /* Custom cursor for fun interaction */
+    .fun-cursor {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%234CAF50' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E"), auto;
+    }
+  </style>
+</head>
+<body class="antialiased text-gray-700 fun-cursor">
+
+<!-- Header -->
+<header id="mainHeader" class="bg-white p-4 sticky top-0 z-50 transition duration-300 sticky-header">
+  <div class="container mx-auto flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <div class="header-logo">
+        <div class="header-logo-main">FROQPOLES</div>
+        <div class="header-logo-sub">CHARACTER DESIGN</div>
+      </div>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex space-x-8">
+      <a href="#home" class="hover:text-frog-green font-medium py-2 transition-all duration-300 hover:scale-105">Home</a>
+      <a href="#services" class="hover:text-frog-green font-medium py-2 transition-all duration-300 hover:scale-105">Services</a>
+      <a href="#portfolio" class="hover:text-frog-green font-medium py-2 transition-all duration-300 hover:scale-105">Portfolio</a>
+      <a href="#quote-form" class="hover:text-frog-green font-medium py-2 transition-all duration-300 hover:scale-105">Get Quote</a>
+      <a href="#testimonials" class="hover:text-frog-green font-medium py-2 transition-all duration-300 hover:scale-105">Testimonials</a>
+      <a href="#about" class="hover:text-frog-green font-medium py-2 transition-all duration-300 hover:scale-105">About</a>
+      <a href="#contact" class="hover:text-frog-green font-medium py-2 transition-all duration-300 hover:scale-105">Contact</a>
+    </nav>
+    
+    <!-- Mobile Hamburger Menu -->
+    <div class="md:hidden">
+      <button id="hamburgerBtn" class="focus:outline-none space-y-1">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    
+    <div class="hidden md:block">
+      <a href="#quote-form" class="bg-frog-gradient text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transition-all duration-300 shadow-sm btn-glow">Get Quote</a>
+    </div>
+  </div>
+  
+  <!-- Mobile Navigation -->
+  <div id="mobileNav" class="mobile-nav md:hidden bg-white">
+    <div class="container mx-auto py-4 flex flex-col space-y-4">
+      <a href="#home" class="hover:text-frog-green font-medium py-2">Home</a>
+      <a href="#services" class="hover:text-frog-green font-medium py-2">Services</a>
+      <a href="#portfolio" class="hover:text-frog-green font-medium py-2">Portfolio</a>
+      <a href="#quote-form" class="hover:text-frog-green font-medium py-2">Get Quote</a>
+      <a href="#testimonials" class="hover:text-frog-green font-medium py-2">Testimonials</a>
+      <a href="#about" class="hover:text-frog-green font-medium py-2">About</a>
+      <a href="#contact" class="hover:text-frog-green font-medium py-2">Contact</a>
+      <a href="#quote-form" class="bg-frog-gradient text-white px-4 py-3 rounded-full font-medium hover:shadow-lg transition shadow-sm text-center btn-glow">Get Quote</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="relative bg-gradient-to-r from-green-50 to-green-100 py-20 px-4 text-center overflow-hidden hero-pattern">
+  <!-- Animated mascot elements -->
+  <div class="mascot-element top-10 left-10 w-16 h-16 animate-float">
+    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Mascot character" class="w-full h-full rounded-full object-cover">
+  </div>
+  <div class="mascot-element top-1/4 right-20 w-20 h-20 animate-bounce-slow">
+    <img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Mascot character" class="w-full h-full rounded-full object-cover">
+  </div>
+  <div class="mascot-element bottom-20 left-1/4 w-14 h-14 animate-float" style="animation-delay: 1s;">
+    <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Mascot character" class="w-full h-full rounded-full object-cover">
+  </div>
+  
+  <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 rounded-full bg-frog-green opacity-10"></div>
+  <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-32 h-32 rounded-full bg-frog-green opacity-10"></div>
+  
+  <div class="relative z-10 container mx-auto">
+    <h1 class="text-4xl md:text-6xl font-bold mb-6 text-gray-800 animate-fade-in-up">Bringing <span class="gradient-text">Characters</span> to Life</h1>
+    <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-gray-600 animate-fade-in-up" style="animation-delay: 0.2s;">Premium custom mascot costumes and character design for businesses, events, and entertainment.</p>
+    
+    <!-- Hero Image -->
+    <div class="my-10 animate-fade-in-up" style="animation-delay: 0.4s;">
+      <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&h=500&q=80" alt="Professional mascot costume characters" class="hero-image mx-auto max-w-full md:max-w-4xl fun-hover">
+    </div>
+    
+    <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8 animate-fade-in-up" style="animation-delay: 0.6s;">
+      <a href="#quote-form" class="inline-block bg-frog-gradient text-white px-8 py-4 rounded-full font-medium hover:shadow-lg transition-all duration-300 shadow-sm btn-glow">Get a Free Quote</a>
+      <a href="#portfolio" class="inline-block border-2 border-frog-green text-frog-green px-8 py-4 rounded-full font-medium hover:bg-green-50 transition">View Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="stat-card p-6">
+        <div class="stat-number text-frog-green">500+</div>
+        <div class="text-sm text-gray-600">Characters Created</div>
+      </div>
+      <div class="stat-card p-6">
+        <div class="stat-number text-frog-green">98%</div>
+        <div class="text-sm text-gray-600">Client Satisfaction</div>
+      </div>
+      <div class="stat-card p-6">
+        <div class="stat-number text-frog-green">15+</div>
+        <div class="text-sm text-gray-600">Years Experience</div>
+      </div>
+      <div class="stat-card p-6">
+        <div class="stat-number text-frog-green">1000+</div>
+        <div class="text-sm text-gray-600">Events Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Mascot Builder -->
+<section class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Build Your Mascot</h2>
+    <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">Try our interactive mascot builder to get inspired</p>
+    
+    <div class="mascot-builder bg-white rounded-2xl shadow-lg p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Customize Your Character</h3>
+          <div class="space-y-6">
+            <div>
+              <h4 class="font-medium mb-2">Character Type</h4>
+              <div class="character-selector">
+                <div class="character-option">
+                  <img src="https://images.unsplash.com/photo-1534188753412-3e9336736ed7?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&h=150&q=80" alt="Animal mascot" class="w-full h-32 object-cover">
+                  <div class="p-2 text-center">Animal</div>
+                </div>
+                <div class="character-option">
+                  <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&h=150&q=80" alt="Human character" class="w-full h-32 object-cover">
+                  <div class="p-2 text-center">Human</div>
+                </div>
+                <div class="character-option">
+                  <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&h=150&q=80" alt="Fantasy character" class="w-full h-32 object-cover">
+                  <div class="p-2 text-center">Fantasy</div>
+                </div>
+                <div class="character-option">
+                  <img src="https://images.unsplash.com/photo-1580480055273-228ff5388ef8?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&h=150&q=80" alt="Object character" class="w-full h-32 object-cover">
+                  <div class="p-2 text-center">Object</div>
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h4 class="font-medium mb-2">Color Scheme</h4>
+              <div class="flex space-x-2">
+                <div class="w-8 h-8 rounded-full bg-green-500 cursor-pointer builder-option selected"></div>
+                <div class="w-8 h-8 rounded-full bg-blue-500 cursor-pointer builder-option"></div>
+                <div class="w-8 h-8 rounded-full bg-red-500 cursor-pointer builder-option"></div>
+                <div class="w-8 h-8 rounded-full bg-yellow-400 cursor-pointer builder-option"></div>
+                <div class="w-8 h-8 rounded-full bg-purple-500 cursor-pointer builder-option"></div>
+              </div>
+            </div>
+            
+            <div>
+              <h4 class="font-medium mb-2">Personality</h4>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm cursor-pointer builder-option">Friendly</span>
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm cursor-pointer builder-option">Heroic</span>
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm cursor-pointer builder-option">Funny</span>
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm cursor-pointer builder-option">Mysterious</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Your Mascot Preview</h3>
+          <div class="mascot-preview bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&h=300&q=80" alt="Your mascot preview" class="mx-auto max-w-full max-h-64 rounded-lg">
+          </div>
+          <div class="mt-6 text-center">
+            <button class="bg-frog-gradient text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transition shadow-sm btn-glow" id="saveMascotBtn">
+              Save This Design
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="py-16 px-4 bg-white">
+  <div class="container mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Our Character Portfolio</h2>
+    <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">A showcase of our diverse mascot designs and character creations</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <div class="character-showcase bg-white rounded-xl shadow-sm text-center interactive-card">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://images.unsplash.com/photo-1567593810070-2f101a12b96d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=300&q=80" alt="Sports Team Mascot" class="rounded-t-xl w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Sports Mascots</h3>
+              <p class="text-sm text-gray-600">Energetic characters for teams and athletic events</p>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold mb-2 text-white">Sports Mascots</h3>
+            <p class="text-sm text-white mb-4">Perfect for energizing crowds and building team spirit!</p>
+            <button class="mt-4 bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">View Details</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="character-showcase bg-white rounded-xl shadow-sm text-center interactive-card">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=300&q=80" alt="Brand Character" class="rounded-t-xl w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Brand Characters</h3>
+              <p class="text-sm text-gray-600">Memorable personas that represent companies and products</p>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold mb-2 text-white">Brand Characters</h3>
+            <p class="text-sm text-white mb-4">Create lasting impressions with custom brand mascots!</p>
+            <button class="mt-4 bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">View Details</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="character-showcase bg-white rounded-xl shadow-sm text-center interactive-card">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=300&q=80" alt="Educational Character" class="rounded-t-xl w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Educational Characters</h3>
+              <p class="text-sm text-gray-600">Friendly figures for schools and learning environments</p>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold mb-2 text-white">Educational Characters</h3>
+            <p class="text-sm text-white mb-4">Make learning fun with engaging educational mascots!</p>
+            <button class="mt-4 bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center">
+      <a href="#quote-form" class="bg-frog-gradient text-white px-8 py-4 rounded-full font-medium hover:shadow-lg transition shadow-sm btn-glow">Start Your Character Design</a>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-16 px-4 bg-green-50 frog-pattern">
+  <div class="container mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Our Services</h2>
+    <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">Comprehensive character creation solutions tailored to your needs</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Custom Mascot Design -->
+      <div class="service-card bg-white rounded-xl shadow-sm interactive-card">
+        <div class="card-inner">
+          <div class="card-front p-6">
+            <div class="text-center mb-4">
+              <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <i class="fas fa-pencil-alt text-3xl text-frog-green"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-semibold text-center mb-3">Custom Mascot Design</h3>
+            <p class="text-sm text-gray-600 text-center">From concept to creation, we design unique mascots that perfectly represent your brand or organization.</p>
+            <div class="text-center mt-4">
+              <button class="text-frog-green text-sm font-medium hover:underline service-detail-btn" data-service="Custom Mascot Design">Learn more</button>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold text-center mb-3 text-white">Custom Mascot Design</h3>
+            <p class="text-sm text-white text-center">Our process includes consultation, sketching, 3D modeling, and fabrication with premium materials.</p>
+            <div class="text-center mt-4">
+              <button class="bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">Get Quote</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Costume Rental -->
+      <div class="service-card bg-white rounded-xl shadow-sm interactive-card">
+        <div class="card-inner">
+          <div class="card-front p-6">
+            <div class="text-center mb-4">
+              <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <i class="fas fa-tshirt text-3xl text-frog-green"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-semibold text-center mb-3">Costume Rental</h3>
+            <p class="text-sm text-gray-600 text-center">High-quality mascot rentals for events, promotions, and short-term campaigns.</p>
+            <div class="text-center mt-4">
+              <button class="text-frog-green text-sm font-medium hover:underline service-detail-btn" data-service="Costume Rental">Learn more</button>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold text-center mb-3 text-white">Costume Rental</h3>
+            <p class="text-sm text-white text-center">Choose from our extensive collection or rent a custom design. Cleaning and maintenance included.</p>
+            <div class="text-center mt-4">
+              <button class="bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">View Options</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mascot Performers -->
+      <div class="service-card bg-white rounded-xl shadow-sm interactive-card">
+        <div class="card-inner">
+          <div class="card-front p-6">
+            <div class="text-center mb-4">
+              <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <i class="fas fa-theater-masks text-3xl text-frog-green"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-semibold text-center mb-3">Mascot Performers</h3>
+            <p class="text-sm text-gray-600 text-center">Professional performers trained to bring your character to life with engaging interactions.</p>
+            <div class="text-center mt-4">
+              <button class="text-frog-green text-sm font-medium hover:underline service-detail-btn" data-service="Mascot Performers">Learn more</button>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold text-center mb-3 text-white">Mascot Performers</h3>
+            <p class="text-sm text-white text-center">Our performers are trained in character movement, safety protocols, and audience engagement.</p>
+            <div class="text-center mt-4">
+              <button class="bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Maintenance & Repair -->
+      <div class="service-card bg-white rounded-xl shadow-sm interactive-card">
+        <div class="card-inner">
+          <div class="card-front p-6">
+            <div class="text-center mb-4">
+              <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <i class="fas fa-tools text-3xl text-frog-green"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-semibold text-center mb-3">Maintenance & Repair</h3>
+            <p class="text-sm text-gray-600 text-center">Keep your mascot in perfect condition with our professional cleaning and repair services.</p>
+            <div class="text-center mt-4">
+              <button class="text-frog-green text-sm font-medium hover:underline service-detail-btn" data-service="Maintenance & Repair">Learn more</button>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold text-center mb-3 text-white">Maintenance & Repair</h3>
+            <p class="text-sm text-white text-center">We offer cleaning, sanitization, and repair services to extend your mascot's lifespan.</p>
+            <div class="text-center mt-4">
+              <button class="bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">Schedule Service</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Character Development -->
+      <div class="service-card bg-white rounded-xl shadow-sm interactive-card">
+        <div class="card-inner">
+          <div class="card-front p-6">
+            <div class="text-center mb-4">
+              <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <i class="fas fa-book text-3xl text-frog-green"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-semibold text-center mb-3">Character Development</h3>
+            <p class="text-sm text-gray-600 text-center">Complete personality and backstory creation for your character's authentic presence.</p>
+            <div class="text-center mt-4">
+              <button class="text-frog-green text-sm font-medium hover:underline service-detail-btn" data-service="Character Development">Learn more</button>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold text-center mb-3 text-white">Character Development</h3>
+            <p class="text-sm text-white text-center">We create detailed backstories, personalities, and mannerisms for truly authentic characters.</p>
+            <div class="text-center mt-4">
+              <button class="bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Event Appearances -->
+      <div class="service-card bg-white rounded-xl shadow-sm interactive-card">
+        <div class="card-inner">
+          <div class="card-front p-6">
+            <div class="text-center mb-4">
+              <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <i class="fas fa-calendar-alt text-3xl text-frog-green"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-semibold text-center mb-3">Event Appearances</h3>
+            <p class="text-sm text-gray-600 text-center">Schedule your mascot for events, promotions, and community engagements.</p>
+            <div class="text-center mt-4">
+              <button class="text-frog-green text-sm font-medium hover:underline service-detail-btn" data-service="Event Appearances">Learn more</button>
+            </div>
+          </div>
+          <div class="card-back">
+            <h3 class="text-xl font-semibold text-center mb-3 text-white">Event Appearances</h3>
+            <p class="text-sm text-white text-center">Our mascots can attend events, interact with audiences, and create memorable experiences.</p>
+            <div class="text-center mt-4">
+              <button class="bg-white text-frog-green px-4 py-2 rounded-full text-sm font-medium">Book Appearance</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-12">
+      <a href="#quote-form" class="bg-frog-gradient text-white px-8 py-4 rounded-full font-medium hover:shadow-lg transition shadow-sm btn-glow">Get a Custom Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Our Process</h2>
+    <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">How we bring your character vision to life</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="process-step">
+        <div class="process-step-number">1</div>
+        <h3 class="text-xl font-semibold mb-2">Consultation</h3>
+        <p class="text-gray-600">We discuss your vision, brand identity, and requirements to understand your needs.</p>
+      </div>
+      
+      <div class="process-step">
+        <div class="process-step-number">2</div>
+        <h3 class="text-xl font-semibold mb-2">Design</h3>
+        <p class="text-gray-600">Our artists create sketches and 3D models for your approval before production.</p>
+      </div>
+      
+      <div class="process-step">
+        <div class="process-step-number">3</div>
+        <h3 class="text-xl font-semibold mb-2">Fabrication</h3>
+        <p class="text-gray-600">We craft your mascot using high-quality materials and attention to detail.</p>
+      </div>
+      
+      <div class="process-step">
+        <div class="process-step-number">4</div>
+        <h3 class="text-xl font-semibold mb-2">Delivery</h3>
+        <p class="text-gray-600">Your custom mascot is delivered, ready to make a memorable impact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">What Our Clients Say</h2>
+    <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">Hear from businesses that have brought their brands to life with our mascots</p>
+    
+    <div class="testimonial-grid">
+      <div class="testimonial-card p-6">
+        <div class="flex items-center mb-4">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="John Smith" class="testimonial-avatar">
+          <div class="ml-4">
+            <h4 class="font-semibold">John Smith</h4>
+            <p class="text-sm text-gray-600">Marketing Director, SportsTeam Inc.</p>
+          </div>
+        </div>
+        <div class="star-rating mb-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-600">"The mascot Froqpoles created for our team has become an instant fan favorite. The quality and attention to detail exceeded our expectations."</p>
+      </div>
+      
+      <div class="testimonial-card p-6">
+        <div class="flex items-center mb-4">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Sarah Johnson" class="testimonial-avatar">
+          <div class="ml-4">
+            <h4 class="font-semibold">Sarah Johnson</h4>
+            <p class="text-sm text-gray-600">CEO, KidTech Learning</p>
+          </div>
+        </div>
+        <div class="star-rating mb-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="text-gray-600">"Our educational mascot has become the face of our brand. The team at Froqpoles perfectly captured our company's spirit in the design."</p>
+      </div>
+      
+      <div class="testimonial-card p-6">
+        <div class="flex items-center mb-4">
+          <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&h=100&q=80" alt="Michael Chen" class="testimonial-avatar">
+          <div class="ml-4">
+            <h4 class="font-semibold">Michael Chen</h4>
+            <p class="text-sm text-gray-600">Event Manager, CityFest</p>
+          </div>
+        </div>
+        <div class="star-rating mb-4">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <p class="text-gray-600">"We've rented mascots from Froqpoles for three years running. Their costumes are always in perfect condition and their performers are fantastic."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote Form Section -->
+<section id="quote-form" class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-green-50 to-green-100 rounded-2xl shadow-lg p-8 md:p-12">
+      <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Get a Free Quote</h2>
+      <p class="text-lg text-center text-gray-600 mb-8">Tell us about your character needs and we'll provide a customized estimate</p>
+      
+      <form id="leadForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="form-group">
+          <label for="name" class="form-label">Your Name</label>
+          <input type="text" id="name" class="form-input" placeholder="John Doe" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="john@example.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="company" class="form-label">Company/Organization</label>
+          <input type="text" id="company" class="form-input" placeholder="Your company name">
+        </div>
+        
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="tel" id="phone" class="form-input" placeholder="(123) 456-7890">
+        </div>
+        
+        <div class="form-group md:col-span-2">
+          <label for="service" class="form-label">Service Needed</label>
+          <select id="service" class="form-input" required>
+            <option value="">Select a service</option>
+            <option value="custom-design">Custom Mascot Design</option>
+            <option value="rental">Costume Rental</option>
+            <option value="performers">Mascot Performers</option>
+            <option value="maintenance">Maintenance & Repair</option>
+            <option value="development">Character Development</option>
+            <option value="events">Event Appearances</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group md:col-span-2">
+          <label for="message" class="form-label">Project Details</label>
+          <textarea id="message" class="form-input" rows="4" placeholder="Tell us about your character vision, timeline, and any specific requirements..."></textarea>
+        </div>
+        
+        <div class="md:col-span-2 text-center">
+          <button type="submit" class="bg-frog-gradient text-white px-8 py-4 rounded-full font-medium hover:shadow-lg transition shadow-sm btn-glow">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl font-bold mb-4 text-gray-800">About Froqpoles</h2>
+        <p class="text-lg text-gray-600 mb-6">Since 2008, Froqpoles has been creating memorable character experiences for businesses, sports teams, and organizations worldwide.</p>
+        <p class="text-gray-600 mb-6">Our team of talented designers, craftspeople, and performers work together to bring characters to life with exceptional quality and attention to detail.</p>
+        <p class="text-gray-600 mb-8">We believe that a well-designed mascot can become the heart of a brand, creating emotional connections with audiences that last for years.</p>
+        <a href="#contact" class="bg-frog-gradient text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transition shadow-sm btn-glow">Connect With Us</a>
+      </div>
+      
+      <div>
+        <img src="https://images.unsplash.com/photo-1586899028174-e7098604235f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&h=400&q=80" alt="Froqpoles team workshop" class="about-image w-full">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-16 bg-white">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Frequently Asked Questions</h2>
+    <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">Find answers to common questions about our mascot services</p>
+    
+    <div class="max-w-3xl mx-auto">
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 class="text-xl font-semibold">How long does it take to create a custom mascot?</h3>
+        </div>
+        <div class="faq-answer">
+          <p class="text-gray-600 pb-4">The timeline for a custom mascot typically ranges from 4-8 weeks, depending on the complexity of the design and our current production schedule. We'll provide a specific timeline during our initial consultation.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 class="text-xl font-semibold">What materials do you use for your mascots?</h3>
+        </div>
+        <div class="faq-answer">
+          <p class="text-gray-600 pb-4">We use high-quality, durable materials including specialty foams, faux furs, and breathable fabrics. All materials are selected for comfort, durability, and visual appeal. We can discuss material options based on your budget and needs.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 class="text-xl font-semibold">Do you offer rental options for short-term events?</h3>
+        </div>
+        <div class="faq-answer">
+          <p class="text-gray-600 pb-4">Yes! We have an extensive collection of mascots available for rental. Rental periods typically range from one day to several weeks. All rental costumes are professionally cleaned and maintained between uses.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 class="text-xl font-semibold">Can you create mascots based on our existing character designs?</h3>
+        </div>
+        <div class="faq-answer">
+          <p class="text-gray-600 pb-4">Absolutely. We can work from your existing character designs, logos, or rough sketches to create a three-dimensional mascot that faithfully represents your character.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3 class="text-xl font-semibold">Do you provide mascot performers as well?</h3>
+        </div>
+        <div class="faq-answer">
+          <p class="text-gray-600 pb-4">Yes, we have a team of professional mascot performers who are trained in character movement, audience interaction, and safety protocols. Our performers can bring your mascot to life at events.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-16 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Contact Us</h2>
+    <p class="text-lg text-center text-gray-600 max-w-3xl mx-auto mb-12">Reach out to discuss your character needs or schedule a consultation</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-map-marker-alt text-2xl text-frog-green"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Visit Our Studio</h3>
+        <p class="text-gray-600">123 Character Lane<br>Design District, CA 90210</p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-phone text-2xl text-frog-green"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Call Us</h3>
+        <p class="text-gray-600">(555) 123-4567<br>Mon-Fri, 9am-5pm PST</p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-envelope text-2xl text-frog-green"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Email Us</h3>
+        <p class="text-gray-600">hello@froqpoles.com<br>We respond within 24 hours</p>
+      </div>
+    </div>
+    
+    <div class="max-w-2xl mx-auto mt-12 bg-white rounded-xl shadow-sm p-8">
+      <h3 class="text-2xl font-semibold text-center mb-6">Send Us a Message</h3>
+      <form class="grid grid-cols-1 gap-6">
+        <div class="form-group">
+          <label for="contact-name" class="form-label">Your Name</label>
+          <input type="text" id="contact-name" class="form-input" placeholder="John Doe" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-email" class="form-label">Email Address</label>
+          <input type="email" id="contact-email" class="form-input" placeholder="john@example.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-subject" class="form-label">Subject</label>
+          <input type="text" id="contact-subject" class="form-input" placeholder="How can we help?">
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-message" class="form-label">Message</label>
+          <textarea id="contact-message" class="form-input" rows="4" placeholder="Tell us about your project..."></textarea>
+        </div>
+        
+        <div class="text-center">
+          <button type="submit" class="bg-frog-gradient text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transition shadow-sm btn-glow">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-12">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div class="header-logo-main text-2xl mb-2">FROQPOLES</div>
+        <p class="text-gray-400 mb-4">Bringing characters to life with exceptional design and craftsmanship.</p>
+        <div class="flex space-x-4">
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Services</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-gray-400 hover:text-white">Custom Mascot Design</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white">Costume Rental</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white">Mascot Performers</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white">Maintenance & Repair</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white">Event Appearances</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="#home" class="text-gray-400 hover:text-white">Home</a></li>
+          <li><a href="#portfolio" class="text-gray-400 hover:text-white">Portfolio</a></li>
+          <li><a href="#about" class="text-gray-400 hover:text-white">About Us</a></li>
+          <li><a href="#testimonials" class="text-gray-400 hover:text-white">Testimonials</a></li>
+          <li><a href="#contact" class="text-gray-400 hover:text-white">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+        <p class="text-gray-400 mb-4">Subscribe to get updates on new designs and special offers.</p>
+        <form class="flex">
+          <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-800 w-full">
+          <button type="submit" class="bg-frog-green px-4 py-2 rounded-r-lg hover:bg-green-700 transition">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+      <p>&copy; 2023 Froqpoles. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Contact Button -->
+<a href="#contact" class="fixed bottom-6 right-6 w-14 h-14 bg-frog-gradient text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition animate-bounce-contact z-50">
+  <i class="fas fa-envelope text-2xl"></i>
+</a>
+
+<!-- Scroll to Top Button -->
+<button id="scrollTopBtn" class="scroll-top bg-frog-gradient text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  // Mobile menu toggle
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  
+  hamburgerBtn.addEventListener('click', () => {
+    hamburgerBtn.classList.toggle('hamburger-active');
+    mobileNav.classList.toggle('active');
+  });
+  
+  // Close mobile menu when clicking on links
+  const mobileLinks = document.querySelectorAll('.mobile-nav a');
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      hamburgerBtn.classList.remove('hamburger-active');
+      mobileNav.classList.remove('active');
+    });
+  });
+  
+  // Sticky header
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('mainHeader');
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+  
+  // Scroll to top button
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+  });
+  
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+  
+  // FAQ Accordion
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', () => {
+      const answer = question.nextElementSibling;
+      question.classList.toggle('active');
+      answer.classList.toggle('open');
+    });
+  });
+  
+  // Form submission
+  const leadForm = document.getElementById('leadForm');
+  const contactForm = document.querySelector('#contact form');
+  
+  leadForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    createConfetti();
+    
+    setTimeout(() => {
+      alert('Thank you for your inquiry! We will contact you shortly to discuss your character needs.');
+      leadForm.reset();
+    }, 1000);
+  });
+  
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    createConfetti();
+    
+    setTimeout(() => {
+      alert('Thank you for your message! We will get back to you soon.');
+      contactForm.reset();
+    }, 1000);
+  });
+  
+  // Service detail buttons
+  const serviceDetailBtns = document.querySelectorAll('.service-detail-btn');
+  
+  serviceDetailBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const service = btn.getAttribute('data-service');
+      alert(`More information about our ${service} would be shown here.`);
+    });
+  });
+  
+  // Animate elements on scroll
+  const animateOnScroll = () => {
+    const elements = document.querySelectorAll('.service-card, .testimonial-card, .stat-card, .character-showcase, .process-step');
+    
+    elements.forEach(element => {
+      const position = element.getBoundingClientRect();
+      
+      // If element is in viewport
+      if(position.top < window.innerHeight - 100) {
+        element.style.opacity = 1;
+        element.style.transform = 'translateY(0)';
+      }
+    });
+  };
+  
+  // Set initial state for animated elements
+  document.querySelectorAll('.service-card, .testimonial-card, .stat-card, .character-showcase, .process-step').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  });
+  
+  // Mascot builder interactions
+  const builderOptions = document.querySelectorAll('.builder-option');
+  const saveMascotBtn = document.getElementById('saveMascotBtn');
+  
+  builderOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      // Remove selected class from all options in the same group
+      const parent = option.closest('div');
+      parent.querySelectorAll('.builder-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked option
+      option.classList.add('selected');
+    });
+  });
+  
+  saveMascotBtn.addEventListener('click', () => {
+    createConfetti();
+    alert('Your mascot design has been saved! We\'ll contact you to discuss next steps.');
+  });
+  
+  // Parallax effect for mascot elements
+  window.addEventListener('scroll', () => {
+    const mascotElements = document.querySelectorAll('.mascot-element');
+    const scrollY = window.scrollY;
+    
+    mascotElements.forEach((element, index) => {
+      const speed = 0.05 + (index * 0.02);
+      const yPos = -(scrollY * speed);
+      element.style.transform = `translateY(${yPos}px)`;
+    });
+    
+    animateOnScroll();
+  });
+  
+  // Confetti effect function
+  function createConfetti() {
+    const colors = ['#4CAF50', '#2E7D32', '#8BC34A', '#CDDC39', '#FFEB3B'];
+    const container = document.querySelector('body');
+    
+    for (let i = 0; i < 50; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = '-10px';
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+      container.appendChild(confetti);
+      
+      const animation = confetti.animate([
+        { opacity: 1, top: '-10px' },
+        { opacity: 1, top: '100vh' }
+      ], {
+        duration: 1000 + Math.random() * 3000,
+        easing: 'cubic-bezier(0.1, 0.8, 0.1, 1)'
+      });
+      
+      animation.onfinish = () => {
+        confetti.remove();
+      };
+    }
+  }
+  
+  // Initialize animations on load
+  window.addEventListener('load', () => {
+    animateOnScroll();
+    
+    // Animate mascot elements with delays
+    document.querySelectorAll('.mascot-element').forEach((el, index) => {
+      el.style.animationDelay = `${index * 0.5}s`;
+    });
+  });
+</script>
+</body>
+</html>
